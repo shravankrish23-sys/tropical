@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { catchmentCorridors, catchmentSlugs } from './src/data/catchmentData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const toAbsolute = (p) => path.resolve(__dirname, p);
@@ -12,6 +13,7 @@ const primaryRoutes = [
   '/',
   '/pricing',
   '/locations/yelahanka',
+  ...catchmentSlugs.map((slug) => `/locations/${slug}`),
   '/privacy-policy',
   '/terms',
   '/services/muscle-relaxing-massage',
@@ -180,6 +182,16 @@ const metadata = {
 // Aliases inherit master metadata
 for (const [alias, master] of Object.entries(aliasMap)) {
   metadata[alias] = metadata[master];
+}
+
+// Catchment corridor metadata from catchmentData.js
+for (const [slug, data] of Object.entries(catchmentCorridors)) {
+  metadata[`/locations/${slug}`] = {
+    title: data.titleTag,
+    description: data.metaDescription,
+    heading: data.h1,
+    subheading: '1st Floor, Building No. 1, ACSS Complex, Doddaballapura Main Rd, next to Nice Mart, Yelahanka, Bengaluru - 560064'
+  };
 }
 
 // In-depth semantic profiles for all 15 services (SEO crawler optimization)
@@ -482,9 +494,41 @@ const schemaJson = {
     // Master canonical URL determination: aliases canonicalize to master long-form paths
     const masterTarget = aliasMap[url] || url;
     const canonicalUrl = `https://tropicalspa.in${masterTarget === '/' ? '/' : `${masterTarget}/`}`;
+
+    // Corridor-specific schema when prerendering a catchment location page
+    const catchmentSlug = masterTarget.startsWith('/locations/spa-near-')
+      ? masterTarget.replace('/locations/', '')
+      : null;
+    const catchmentData = catchmentSlug ? catchmentCorridors[catchmentSlug] : null;
+
+    const activeSchemaJson = catchmentData
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              ...schemaJson["@graph"][0],
+              "areaServed": catchmentData.areaServed.map((area) => ({
+                "@type": "Place",
+                "name": area
+              }))
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": catchmentData.faqs.map((faq) => ({
+                "@type": "Question",
+                "name": faq.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": faq.answer
+                }
+              }))
+            }
+          ]
+        }
+      : schemaJson;
     
     const canonicalLink = `<link rel="canonical" href="${canonicalUrl}" />`;
-    const schemaScript = `<script type="application/ld+json" id="local-business-schema" data-schema="local-business">${JSON.stringify(schemaJson)}</script>`;
+    const schemaScript = `<script type="application/ld+json" id="local-business-schema" data-schema="local-business">${JSON.stringify(activeSchemaJson)}</script>`;
     
     // Ensure <meta charset="UTF-8" /> is always the very first tag immediately after <head>
     html = html.replace(/<head>(\s*<meta charset=["']UTF-8["']\s*\/?>)?/i, `<head>\n  <meta charset="UTF-8" />\n  ${canonicalLink}\n  ${schemaScript}`);
@@ -543,6 +587,23 @@ const schemaJson = {
           <p style="margin: 0; color: #444; line-height: 1.6;">
             Every therapy room at Tropical Spa Yelahanka is an acoustically isolated private suite equipped with an attached hot shower, luxury toiletries, sterilized linens, and fresh towels for total privacy and clinical cleanliness.
           </p>
+        </section>
+      `;
+    } else if (catchmentData) {
+      serviceBodyHtml = `
+        <section style="margin-bottom: 30px;">
+          <h2 style="font-size: 1.5rem; color: #1e281f; margin-bottom: 12px;">${catchmentData.h2Sections[0]}</h2>
+          <p style="color: #444; line-height: 1.6;">${catchmentData.introText}</p>
+        </section>
+
+        <section style="margin-bottom: 30px;">
+          <h2 style="font-size: 1.4rem; color: #1e281f; margin-bottom: 12px;">${catchmentData.h2Sections[4]}</h2>
+          ${catchmentData.faqs.map(faq => `
+            <div style="margin-bottom: 14px;">
+              <h3 style="font-size: 1.05rem; color: #243425; margin: 0 0 4px 0;">${faq.question}</h3>
+              <p style="margin: 0; color: #444; line-height: 1.5;">${faq.answer}</p>
+            </div>
+          `).join('\n')}
         </section>
       `;
     }

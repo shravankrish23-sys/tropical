@@ -5,6 +5,7 @@ import { Button } from '../components/Button';
 import { MapFacade } from '../components/MapFacade';
 import { Testimonials } from '../components/Testimonials';
 import { spaConfig } from '../config/spaConfig';
+import { catchmentNavLinks } from '../data/catchmentData';
 
 export const LocationYelahanka = () => {
   const { business, links } = spaConfig;
@@ -204,6 +205,23 @@ export const LocationYelahanka = () => {
                   <div className="landmark-name">Yelahanka New Town</div>
                   <div className="landmark-desc">Less than a 5-minute drive from the heart of Yelahanka New Town residential sectors, Kogilu, and Allalasandra.</div>
                 </div>
+              </div>
+            </section>
+
+            {/* Areas We Serve */}
+            <section aria-labelledby="areas-heading" style={{ marginTop: '2.5rem' }}>
+              <h2 id="areas-heading" className="geo-section-title">Areas We Serve</h2>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginTop: '1rem' }}>
+                {catchmentNavLinks.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    className="btn cta-outline"
+                    style={{ minHeight: '36px', fontSize: '0.82rem', padding: '0.4rem 0.9rem' }}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </section>
 

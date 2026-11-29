@@ -4,6 +4,7 @@ import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
 import { Home } from './pages/Home';
 const LocationYelahanka = lazy(() => import('./pages/LocationYelahanka').then(m => ({ default: m.LocationYelahanka })));
+const CatchmentLocation = lazy(() => import('./pages/CatchmentLocation').then(m => ({ default: m.CatchmentLocation })));
 const Pricing = lazy(() => import('./pages/Pricing').then(m => ({ default: m.Pricing })));
 
 // Lazy-loaded Full Body Services
@@ -38,6 +39,7 @@ export const App = () => {
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
             <Route path="locations/yelahanka" element={<LocationYelahanka />} />
+            <Route path="locations/:corridorSlug" element={<CatchmentLocation />} />
             <Route path="location-yelahanka" element={<Navigate to="/locations/yelahanka/" replace />} />
             <Route path="pricing" element={<Pricing />} />
 

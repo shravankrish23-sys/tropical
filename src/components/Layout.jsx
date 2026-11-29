@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { MapFacade } from './MapFacade';
 import { spaConfig } from '../config/spaConfig';
+import { catchmentNavLinks } from '../data/catchmentData';
 
 export const Layout = () => {
   const { business, links, images } = spaConfig;
@@ -120,6 +121,15 @@ export const Layout = () => {
               <li className="footer-link-item"><Link to="/">Home Sanctuary</Link></li>
               <li className="footer-link-item"><Link to="/locations/yelahanka/">Yelahanka Centre</Link></li>
               <li className="footer-link-item"><Link to="/pricing/">Menu &amp; Packages</Link></li>
+            </ul>
+
+            <h3 className="footer-col-title">Areas We Serve</h3>
+            <ul className="footer-links-list" style={{ marginBottom: '2rem' }}>
+              {catchmentNavLinks.map((item) => (
+                <li key={item.to} className="footer-link-item">
+                  <Link to={item.to}>{item.label}</Link>
+                </li>
+              ))}
             </ul>
 
             <h3 className="footer-col-title">Wellness Therapies</h3>
