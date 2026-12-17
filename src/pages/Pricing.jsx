@@ -89,16 +89,18 @@ export const Pricing = () => {
       category: "targeted",
       path: "/services/back-massage/",
       options: [
-        { duration: "30 Min", badge: "Targeted Relief" }
+        { duration: "30 Min", badge: "Targeted Relief", price: "₹1,600" }
       ]
     },
     {
       name: "Feet Massage",
-      desc: "Traditional foot reflexology stimulating vital energy points and relieving lower limb fatigue.",
+      desc: "Traditional 10-zone foot reflexology with warm herbal soak, relieving lower limb and heel fatigue.",
       category: "targeted",
       path: "/services/feet-massage/",
       options: [
-        { duration: "30 Min", badge: "Reflexology Care" }
+        { duration: "30 Min", badge: "Express Reflexology", price: "₹1,000" },
+        { duration: "60 Min", badge: "Comprehensive Care", price: "₹1,800" },
+        { duration: "90 Min", badge: "Deluxe Lower-Limb", price: "₹2,500" }
       ]
     },
     {
@@ -107,36 +109,36 @@ export const Pricing = () => {
       category: "targeted",
       path: "/services/body-polish/",
       options: [
-        { duration: "30 Min", badge: "Skin Glow & Hydration" }
+        { duration: "30 Min", badge: "Skin Glow & Hydration", price: "₹2,600" }
       ]
     },
     {
       name: "Body Scrub",
-      desc: "Exfoliating mineral crystal scrub to remove dead cells, unclog pores, and revitalize skin tone.",
+      desc: "Exfoliating de-tan scrub (Coffee, Sea Salt, Raw Sugar, or Balinese Boreh) with warm towel prep & hot shower.",
       category: "targeted",
       path: "/services/body-scrub/",
       options: [
-        { duration: "30 Min", badge: "Deep Exfoliation" }
+        { duration: "30 Min", badge: "Deep Exfoliation", price: "₹1,600" }
       ]
     },
 
     // 3. Add-On Services
     {
       name: "HOT STONE THERAPY",
-      desc: "Smooth heated volcanic basalt stones delivering radiant thermal energy into tight muscle layers.",
+      desc: "Smooth heated volcanic basalt stones delivering radiant thermal warmth into tight muscle layers.",
       category: "addons",
       path: "/services/hot-stone-therapy/",
       options: [
-        { duration: "20 Min", badge: "Thermal Therapy" }
+        { duration: "20 Min", badge: "Thermal Add-On", price: "₹1,600" }
       ]
     },
     {
       name: "CUPPING THERAPY",
-      desc: "Negative pressure myofascial suction to separate bound connective tissues and detoxify muscles.",
+      desc: "Strictly non-invasive dry static & oiled gliding vacuum suction to lift tight fascia and ease stiffness.",
       category: "addons",
       path: "/services/cupping-therapy/",
       options: [
-        { duration: "20 Min", badge: "Toxin Release" }
+        { duration: "20 Min", badge: "Dry Cupping Add-On", price: "₹1,300" }
       ]
     },
     {
@@ -145,16 +147,16 @@ export const Pricing = () => {
       category: "addons",
       path: "/services/head-massage/",
       options: [
-        { duration: "30 Min", badge: "Stress & Scalp Care" }
+        { duration: "30 Min", badge: "Men · Champi & Steam", price: "₹900" }
       ]
     },
     {
       name: "HEAD MASSAGE ( WOMEN )",
-      desc: "Tailored scalp, hair root, and temple massage with premium nourishing herbal oils.",
+      desc: "Tailored scalp, hair root, and temple massage with warm nourishing herbal oils and hydrothermal steam.",
       category: "addons",
       path: "/services/head-massage/",
       options: [
-        { duration: "Standard", badge: "Nourishing Herbal Care" }
+        { duration: "30 Min", badge: "Women · Herbal Oiling & Steam", price: "₹1,100" }
       ]
     },
     {

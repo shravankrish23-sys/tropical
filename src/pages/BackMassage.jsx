@@ -5,159 +5,327 @@ import { Button } from '../components/Button';
 import { spaConfig } from '../config/spaConfig';
 import backImg from '../assets/back-massage-spa.jpg';
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://tropicalspa.in/services/back-massage/#service",
+      "name": "30-Min Express Back, Neck & Shoulder Massage in Yelahanka",
+      "serviceType": "Express Back, Neck & Shoulder Massage",
+      "description": "30-minute express back, neck, and shoulder massage in Yelahanka inside an acoustically isolated private suite with spine-safe firm pressure, warm cold-pressed organic oil, and an attached hot shower.",
+      "url": "https://tropicalspa.in/services/back-massage/",
+      "areaServed": [
+        { "@type": "Place", "name": "Yelahanka" },
+        { "@type": "Place", "name": "Yelahanka New Town" },
+        { "@type": "Place", "name": "Doddaballapura Main Road" },
+        { "@type": "Place", "name": "Kogilu Cross" },
+        { "@type": "Place", "name": "Sahakarnagar" },
+        { "@type": "Place", "name": "Jakkur" },
+        { "@type": "Place", "name": "Vidyaranyapura" },
+        { "@type": "Place", "name": "Hebbal" },
+        { "@type": "Place", "name": "Manyata Tech Park" }
+      ],
+      "provider": {
+        "@type": "DaySpa",
+        "name": "Tropical Spa Yelahanka",
+        "url": "https://tropicalspa.in",
+        "telephone": "+91-95503-66963",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1st Floor, Building No. 1, ACSS Complex, Doddaballapura Main Rd, next to Nice Mart",
+          "addressLocality": "Yelahanka, Bengaluru",
+          "addressRegion": "Karnataka",
+          "postalCode": "560064",
+          "addressCountry": "IN"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "10:00",
+            "closes": "21:00"
+          }
+        ]
+      },
+      "offers": {
+        "@type": "Offer",
+        "name": "30-Min Express Back, Neck & Shoulder Massage",
+        "price": "1600",
+        "priceCurrency": "INR",
+        "availability": "https://schema.org/InStock",
+        "url": "https://tropicalspa.in/services/back-massage/",
+        "eligibleQuantity": {
+          "@type": "QuantitativeValue",
+          "value": 30,
+          "unitCode": "MIN"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tropicalspa.in/services/back-massage/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the exact price for the 30-minute Back, Neck & Shoulder Massage, and does the ₹1,000 welcome voucher apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our 30-Min Express Back, Neck & Shoulder Massage is priced at ₹1,600 for 30 full hands-on minutes, including private suite access, warm cold-pressed organic oil, a warm towel wipe, and an attached hot shower. The ₹1,000 first-time welcome voucher applies strictly to qualifying 60- or 90-minute full-body massages—so first-time guests who want to unlock ₹1,000 OFF can upgrade to a 60-minute Swedish (₹1,600 vs. ₹2,600 standard) or 60-minute Deep Tissue Massage (₹2,100 vs. ₹3,100 standard), or pair this 30-minute Back Massage with a qualifying full-body session."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I book a 30-minute Back Massage or a 60-minute Deep Tissue Massage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Book the 30-Min Express Back Massage if your stiffness sits strictly in your back, neck, and shoulders and you want fast relief during a workday break or drive home. Choose our 60-Min Full-Body Deep Tissue Massage if you have stubborn multi-week tightness beyond your back and shoulders, or if you want a full-body session that qualifies for the ₹1,000 first-visit welcome voucher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I choose firm pressure for stubborn shoulder knots, and is my spine protected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Before starting, your therapist confirms your preferred pressure—from light and soothing to firm release on tight shoulder-blade knots and stiff neck muscles. We follow a strict spine-safety protocol, keeping firm pressure solely on the tight muscle tissue beside your spine and never pressing heavily directly onto your backbone, kidneys, or lower ribs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an attached hot shower included after a 30-minute back massage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every acoustically isolated private suite at Tropical Spa Yelahanka includes an attached private hot shower stocked with fresh towels and luxury toiletries at no extra charge. You can opt for a quick warm towel wipe or take a full hot shower right inside your suite before heading back to work or home."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I book a 30-minute back massage without full-body oil, and are male and female therapists available?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes—asking if you can book a 30-minute back massage without full-body oil is one of our most common questions, and the answer is yes. Light warm organic oil is applied strictly to your back, neck, and shoulders while your lower body stays completely covered and oil-free under fresh draping. We employ background-verified, certified male and female therapists, and you can request your preferred therapist gender when booking."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I book, and can I pair this with a Foot Reflexology or Head Massage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Message us on WhatsApp or call +91 95503 66963 (open daily 10:00 AM – 9:00 PM) to reserve your private suite; walk-ins are also welcome subject to room availability. Many guests combine the 30-Min Express Back Massage with our 30-Min Foot Reflexology or 30-Min Head Massage for a tailored 60-minute visit."
+          }
+        }
+      ]
+    }
+  ]
+};
+
 export const BackMassage = () => {
-  const { business, links } = spaConfig;
+  const { links } = spaConfig;
   const [openFaq, setOpenFaq] = useState(0);
 
-  const pillars = [
-    {
-      badge: "Posterior Chain Prep",
-      title: "Broad Effleurage & Neutral Alignment",
-      desc: "At Tropical Spa Yelahanka, our Back Massage is administered with anatomical precision, fluid artistry, and gentle care. Your session begins in a private, climate-controlled therapy suite infused with calming botanical aromatics. You rest comfortably in a prone position on a cushioned, heated massage table with your spine in neutral alignment."
-    },
-    {
-      badge: "Deep Tissue Kneading",
-      title: "Targeted Petrissage of Postural Muscle Beds",
-      desc: "Your therapist applies warmed, nutrient-rich carrier oils—such as cold-pressed sweet almond, jojoba, or pure coconut oil—using broad, sweeping effleurage glides across the entire posterior chain. This warms the superficial tissue layers and increases local cutaneous circulation. The treatment then transitions into deep, rhythmic petrissage (kneading and lifting) targeting major postural muscle beds, including the erector spinae, latissimus dorsi, rhomboids, and upper trapezius."
-    },
-    {
-      badge: "Safety & Scapular Release",
-      title: "Trigger Point Focus & Endangerment Zone Safety",
-      desc: "To resolve localized tightness and stubborn muscle knots between the scapulae, your therapist applies sustained palmar compression and focused thumb pressure points. Care is always taken to work safely along the soft tissue bellies, strictly avoiding heavy, direct pressure over vulnerable endangerment zones such as the floating ribs, kidneys, or the bony spinous processes of the spine. This expert approach releases deep-seated physical tension, improves local blood flow, and restores natural muscle suppleness, leaving your back feeling remarkably light and free of strain."
-    }
-  ];
-
-  const highlights = [
-    {
-      title: "1. Targeted Relief for Upper & Lower Back Tightness",
-      desc: "By focusing exclusively on the posterior torso, this treatment delivers concentrated relief to hypertonic muscle beds, easing chronic tightness in the lower back, mid-back, and shoulder girdle.",
-      featured: true
-    },
-    {
-      title: "2. Counteracts Postural Strain & Desk Fatigue",
-      desc: "Systematic kneading and compression loosen muscle fibers shortened by prolonged sitting, computer work, or driving, helping reset healthy posture and reducing neck strain."
-    },
-    {
-      title: "3. Enhanced Local Microcirculation & Tissue Flushing",
-      desc: "Directional gliding strokes support vascular flow, expanding local capillary beds to deliver fresh oxygenated blood directly to fatigued muscle tissues while assisting natural metabolic waste removal."
-    },
-    {
-      title: "4. Autonomic Stress Reduction & Nervous System Calm",
-      desc: "Rhythmic, continuous tactile stimulation along the paraspinal nerve pathways calms your central nervous system, helping lower circulating stress hormones like cortisol and promoting deep mental quiet."
-    },
-    {
-      title: "5. Improved Sleep & Somatic Comfort",
-      desc: "By dissolving stubborn physical discomfort in the back and shoulders, a targeted Back Massage relieves bedtime restlessness, helping you fall asleep easily and wake up feeling refreshed."
-    }
-  ];
-
-  const packages = [
-    { 
-      duration: "30-Minute Session", 
-      title: "30-Minute Focused Back Express",
-      label: "Express Regional Tension Relief",
-      desc: "A highly concentrated, express session focusing strictly on the primary complaint zone—ideal for a quick mid-week reset to loosen hypertonic shoulder knots, neck stiffness, or acute lower back fatigue.",
-      popular: false
-    },
-    { 
-      duration: "60-Minute Ritual", 
-      title: "60-Minute Comprehensive Back & Shoulder Ritual",
-      label: "Ultimate Posterior Chain Reset",
-      desc: "Our recommended choice for thorough relief. The 60-minute format allows your therapist to work unhurriedly through the entire posterior chain, providing extensive warming glides, deep scapular trigger point release, lumbar care, and a calming suboccipital neck and scalp finish.",
-      popular: true
-    }
+  const quickDecision = [
+    { label: "Duration", value: "30 Minutes (100% Hands-On)" },
+    { label: "Starting Price (INR)", value: "₹1,600 (60-min upgrades from ₹1,600 with ₹1,000 Welcome Voucher)" },
+    { label: "Area Covered", value: "Back, Neck & Shoulders Only (No Full-Body Oil)" },
+    { label: "Suite Facility", value: "Acoustically Isolated Private Suite + Attached Hot Shower" }
   ];
 
   const journeySteps = [
     {
       step: "01",
-      title: "Personal Consultation & Intake",
-      desc: "You are greeted in our peaceful reception lounge with a warm towel and beverage. Before your session, you will complete a brief consultation with your therapist to highlight specific areas of back tightness, pain history, and your preferred pressure level."
+      title: "Quick Two-Minute Pressure Check",
+      desc: "You settle into a calm, acoustically isolated private suite for a brief check-in with your therapist. Share where tension sits highest—whether you want desk posture upper back stiffness and neck knots relief or easing for lower back ache from long driving and laptop work—and choose light, medium, or firm pressure."
     },
     {
       step: "02",
-      title: "Private Suite & Modesty Draping",
-      desc: "You will be escorted to a private, ambient therapy suite featuring soft lighting, warm linens, and soothing music. You disrobe to your comfort level in privacy and lie prone beneath soft, fresh sheets. Our therapists strictly adhere to international draping standards, keeping your lower body fully covered while uncovering only the back area being massaged."
+      title: "Warm Cold-Pressed Organic Oil Glide",
+      desc: "Resting comfortably face-down on a cushioned table under fresh, crisp draping, your therapist applies light warm cold-pressed organic oil strictly across your back, neck, and shoulders. Broad, unhurried strokes warm stiff muscles from the base of your neck down to your waist so deeper work feels smooth right from the start."
     },
     {
       step: "03",
-      title: "The Focused Back Session",
-      desc: "Your therapist applies warm botanical oil with smooth, deliberate strokes, checking in periodically to ensure the room temperature, music, and pressure remain completely comfortable for you."
+      title: "Shoulder-Blade Knot Release With Spine-Safe Control",
+      desc: "Your therapist uses steady thumb, knuckle, and palm pressure to ease tight shoulder-blade knots, stiff neck muscles, and sore bands across your upper, mid, and lower back. For complete safety, our certified therapists never press heavily directly onto your backbone, kidneys, or lower ribs—working safely into the tight muscle tissue beside them instead."
     },
     {
       step: "04",
-      title: "Post-Therapy Care & Relaxation Lounge",
-      desc: "Following your session, you are given ample time to dress at your own pace before enjoying a warm cup of organic chamomile or ginger herbal tea in our relaxation lounge, letting the restorative benefits settle into your body."
+      title: "Warm Towel Wipe & Optional Private Hot Shower",
+      desc: "At the end of your 30 hands-on minutes, a warm towel clears excess oil from your back and shoulders. You are welcome to step straight into your suite's attached private hot shower—stocked with fresh towels and luxury toiletries—so you leave clean, refreshed, and comfortable in your regular clothes."
+    }
+  ];
+
+  const pricingRows = [
+    {
+      option: "Express Back, Neck & Shoulder Massage",
+      duration: "30 Min",
+      area: "Upper, mid & lower back, neck, and shoulders only",
+      standard: "₹1,600",
+      firstVisit: "Not applicable on standalone 30-min express"
+    },
+    {
+      option: "Upgrade: Full-Body Swedish Massage",
+      duration: "60 Min",
+      area: "Relaxing full-body warm-oil massage",
+      standard: "₹2,600",
+      firstVisit: "₹1,600 (₹1,000 Off)"
+    },
+    {
+      option: "Upgrade: Full-Body Deep Tissue Massage",
+      duration: "60 Min",
+      area: "Firm, custom-paced full-body knot release",
+      standard: "₹3,100",
+      firstVisit: "₹2,100 (₹1,000 Off)"
+    },
+    {
+      option: "Upgrade: Extended Swedish or Deep Tissue",
+      duration: "90 Min",
+      area: "Unhurried full-body therapy",
+      standard: "₹3,800–₹4,400",
+      firstVisit: "₹2,800–₹3,400 (₹1,000 Off)"
+    }
+  ];
+
+  const idealFor = [
+    {
+      title: "Manyata Tech Park & IT Professionals",
+      desc: "Built for tech teams, remote workers, and founders carrying hunched shoulders, stiff necks, and upper-back knots after hours at a laptop."
+    },
+    {
+      title: "Daily Bellary Road & Doddaballapura Rd Commuters",
+      desc: "Ideal when you need fast back pain relief massage near Bellary Road Hebbal after long stretches behind the wheel."
+    },
+    {
+      title: "Guests Short on Time During a Lunch Break or After Work",
+      desc: "Delivers real back-and-shoulder relief in 30 hands-on minutes, with an attached hot shower so you never leave feeling oily."
+    },
+    {
+      title: "Guests Wanting Back-Only Oil Without a Full-Body Session",
+      desc: "Keeps your lower body completely covered and oil-free—ideal when you want focused upper-body care without a full-body commitment."
+    }
+  ];
+
+  const comparisonRows = [
+    {
+      feature: "Total Time Needed",
+      express: "30 min hands-on (~45 min total with shower)",
+      deepTissue: "60 min hands-on (~75 min total with shower & tea)"
+    },
+    {
+      feature: "Body Areas Covered",
+      express: "Back, neck, and shoulders only",
+      deepTissue: "Full body (top-to-toe deep bodywork)"
+    },
+    {
+      feature: "Best Fit",
+      express: "Quick desk stiffness, driving ache, or shoulder knots",
+      deepTissue: "Multi-week stubborn tension across the whole body"
+    },
+    {
+      feature: "Oil Coverage",
+      express: "Back, neck, and shoulders only",
+      deepTissue: "Full-body minimal warm organic oil"
+    },
+    {
+      feature: "₹1,000 Welcome Voucher",
+      express: "Not applicable standalone",
+      deepTissue: "Eligible (₹2,100 first visit vs. ₹3,100 standard)"
+    }
+  ];
+
+  const addOns = [
+    {
+      title: "60-Minute Deep Tissue Massage",
+      desc: "Want full-body firm relief instead? Upgrade for thorough, custom-paced full-body knot release—eligible for ₹1,000 OFF on your first visit (₹2,100 vs. ₹3,100 standard).",
+      path: "/services/deep-tissue-massage/"
+    },
+    {
+      title: "30-Minute Head Massage",
+      desc: "Dealing with headaches or scalp tightness? Pair your back session to soothe tension headaches, migraine discomfort, digital eye strain, and base-of-skull tightness.",
+      path: "/services/head-massage/"
+    },
+    {
+      title: "30-Minute Foot Reflexology & Feet Massage",
+      desc: "Tired from standing or commuting all day? Add Foot Reflexology (₹1,000) to revive heavy soles and tired ankles alongside your express back session.",
+      path: "/services/feet-massage/"
     }
   ];
 
   const faqs = [
     {
-      q: "How does a targeted Back Massage help with desk fatigue and commute strain in Yelahanka?",
-      a: "Long hours spent sitting at workstations or commuting along the heavy traffic corridors of Bellary Road and Manyata Tech Park cause continuous static contraction in the erector spinae, rhomboids, and upper trapezius. Our Back Massage specifically targets these hypertonic postural muscle beds using systematic kneading (petrissage), palmar compression, and broad glides to release tightness, restore muscle suppleness, and alleviate spinal fatigue."
+      q: "What is the exact price for the 30-minute Back, Neck & Shoulder Massage, and does the ₹1,000 welcome voucher apply?",
+      a: "Our 30-Min Express Back, Neck & Shoulder Massage is priced at ₹1,600 for 30 full hands-on minutes, including private suite access, warm cold-pressed organic oil, a warm towel wipe, and an attached hot shower. The ₹1,000 first-time welcome voucher applies strictly to qualifying 60- or 90-minute full-body massages—so first-time guests who want to unlock ₹1,000 OFF can upgrade to a 60-minute Swedish (₹1,600 vs. ₹2,600 standard) or 60-minute Deep Tissue Massage (₹2,100 vs. ₹3,100 standard), or pair this 30-minute Back Massage with a qualifying full-body session."
     },
     {
-      q: "Is a Back Massage safe if I have mild lower back stiffness or a history of back issues?",
-      a: "Yes, our certified therapists are trained in safe, soft-tissue manipulation that works strictly on muscle bellies while protecting the spine and lower back. However, if you have acute spinal inflammation, recent herniated discs, or unhealed injuries, please inform us during your pre-treatment consultation so we can adapt our techniques or request medical clearance."
+      q: "Should I book a 30-minute Back Massage or a 60-minute Deep Tissue Massage?",
+      a: "Book the 30-Min Express Back Massage if your stiffness sits strictly in your back, neck, and shoulders and you want fast relief during a workday break or drive home. Choose our 60-Min Full-Body Deep Tissue Massage if you have stubborn multi-week tightness beyond your back and shoulders, or if you want a full-body session that qualifies for the ₹1,000 first-visit welcome voucher."
     },
     {
-      q: "What is the main difference between a 30-minute and a 60-minute Back Massage at Tropical Spa?",
-      a: "A 30-minute session provides an express, high-intent treatment focusing directly on one target area (such as the upper shoulders or lower back). A 60-minute session offers a comprehensive, unhurried treatment across the entire posterior chain—including the sacrum, lumbar spine, thoracic region, shoulders, neck, and suboccipital ridge—allowing deeper tissue warming and more thorough knot release."
+      q: "Can I choose firm pressure for stubborn shoulder knots, and is my spine protected?",
+      a: "Yes. Before starting, your therapist confirms your preferred pressure—from light and soothing to firm release on tight shoulder-blade knots and stiff neck muscles. We follow a strict spine-safety protocol, keeping firm pressure solely on the tight muscle tissue beside your spine and never pressing heavily directly onto your backbone, kidneys, or lower ribs."
     },
     {
-      q: "How frequently should I book a Back Massage for ongoing relief at Tropical Spa Yelahanka?",
-      a: "For clients managing persistent workplace postural strain or chronic shoulder tightness, we recommend an initial routine of once every 1 to 2 weeks for the first month to reset hypertonic muscle memory. For long-term maintenance, stress relief, and posture care, a monthly 60-minute session is ideal for keeping your back healthy and pain-free."
+      q: "Is an attached hot shower included after a 30-minute back massage?",
+      a: "Yes. Every acoustically isolated private suite at Tropical Spa Yelahanka includes an attached private hot shower stocked with fresh towels and luxury toiletries at no extra charge. You can opt for a quick warm towel wipe or take a full hot shower right inside your suite before heading back to work or home."
+    },
+    {
+      q: "Can I book a 30-minute back massage without full-body oil, and are male and female therapists available?",
+      a: "Yes—asking if you can book a 30-minute back massage without full-body oil is one of our most common questions, and the answer is yes. Light warm organic oil is applied strictly to your back, neck, and shoulders while your lower body stays completely covered and oil-free under fresh draping. We employ background-verified, certified male and female therapists, and you can request your preferred therapist gender when booking."
+    },
+    {
+      q: "How do I book, and can I pair this with a Foot Reflexology or Head Massage?",
+      a: "Message us on WhatsApp or call +91 95503 66963 (open daily 10:00 AM – 9:00 PM) to reserve your private suite; walk-ins are also welcome subject to room availability. Many guests combine the 30-Min Express Back Massage with our 30-Min Foot Reflexology or 30-Min Head Massage for a tailored 60-minute visit."
     }
   ];
 
+  const whatsappBookingMsg = "Hi Tropical Spa Yelahanka, I'd like to book the 30-Min Express Back, Neck & Shoulder Massage (₹1,600). Preferred time: ";
+
   return (
     <div>
-      <SeoMeta 
-        title="Back Massage in Yelahanka, Bengaluru | Tropical Spa"
-        description="Target chronic upper & lower back stiffness, desk fatigue, and scapular knots with focused Back Massage at Tropical Spa Yelahanka. Book now: +91 95503 66963."
+      <SeoMeta
+        title="30-Min Express Back Massage Yelahanka ₹1,600 | Tropical Spa"
+        description="30-Min Express Back, Neck & Shoulder Massage in Yelahanka (₹1,600). Fast desk & driving relief on Doddaballapura Rd with private hot shower. Book now!"
         canonical="https://tropicalspa.in/services/back-massage/"
+        schema={pageSchema}
       />
 
       <div className="page-container">
-        
+
         {/* 1. Hero Banner */}
-        <section className="service-hero-banner" aria-labelledby="back-h1">
+        <section className="service-hero-banner" aria-labelledby="backmassage-h1">
           <div className="service-banner-content">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(158, 184, 117, 0.12)', border: '1px solid rgba(158, 184, 117, 0.25)', borderRadius: '20px', padding: '0.35rem 1rem', marginBottom: '1.2rem', color: 'var(--clr-btn-bg)', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              ✦ Targeted Posterior Chain &amp; Spinal Decompression | Yelahanka
+              ✦ 30-Min Express Desk &amp; Driving Relief | Yelahanka
             </div>
-            
-            <h1 id="back-h1" style={{ lineHeight: '1.2', marginBottom: '1.2rem' }}>
-              Back Massage in Yelahanka, Bengaluru | Tropical Spa
+
+            <h1 id="backmassage-h1" style={{ lineHeight: '1.2', marginBottom: '1.2rem' }}>
+              30-Min Express Back, Neck &amp; Shoulder Massage in Yelahanka
             </h1>
-            
+
             <p className="service-desc" style={{ marginBottom: '1.2rem' }}>
-              Step into a sanctuary of targeted physical relief and tranquil luxury at <strong>Tropical Spa</strong>, North Bengaluru’s premier destination for clinical bodywork, somatic recovery, and peaceful renewal. If you are searching for an exceptional <strong>spa in Yelahanka</strong> to melt away the physical strain of modern urban living, our peaceful haven offers a deeply restorative retreat. Ideally positioned to welcome guests from across Yelahanka New Town, Kogilu Cross, and Judicial Layout, Tropical Spa is trusted by working professionals, desk workers, and local residents seeking an exceptionally effective, focused <strong>massage in Yelahanka</strong>.
+              Long laptop hours and stop-and-go Bellary Road traffic leave your shoulders tight, your upper back knotted, and your lower back aching—even on days when you cannot spare 60 to 90 minutes for a full spa visit. Our <strong>back neck and shoulder massage in Yelahanka</strong> gives you 30 focused minutes strictly across your back, neck, and shoulders, with zero full-body time commitment.
             </p>
 
             <p className="service-desc" style={{ marginBottom: '1.8rem' }}>
-              Our Back Massage is a specialized, regional therapeutic treatment focusing strictly on the posterior torso—from the sacral base up to the suboccipital ridge of the neck. Designed to address the high prevalence of postural fatigue and sedentary muscle stiffness caused by long work hours and daily commutes along Bellary Road, this treatment delivers concentrated care where your body holds stress most. Whether you are dealing with persistent lower back tightness, knotting between the shoulder blades, or neck tension, Tropical Spa invites you to unwind and experience immediate, lasting comfort.
+              Step off Doddaballapura Main Road into a quiet, sound-isolated private suite, release stubborn tension fast, rinse off in your attached hot shower, and head right back to work or home feeling noticeably lighter.
             </p>
-            
-            {/* Single Action CTA */}
+
             <div className="cta-button-group" style={{ justifyContent: 'flex-start' }}>
-              <Button 
-                href={links.whatsappUrl("Hi Tropical Spa! I would like to book a focused Back Massage session.")}
+              <Button
+                href={links.whatsappUrl(whatsappBookingMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ padding: '0.9rem 2.5rem', fontSize: '1.1rem', boxShadow: '0 8px 24px rgba(158, 184, 117, 0.25)' }}
+                style={{ padding: '0.9rem 2.2rem', fontSize: '1.05rem', boxShadow: '0 8px 24px rgba(158, 184, 117, 0.25)' }}
               >
-                Book Now
+                Book 30-Min Express Back Massage on WhatsApp (₹1,600)
               </Button>
             </div>
           </div>
-          
+
           <div className="service-image-holder">
             <picture>
               <source type="image/jpeg" srcSet={backImg} />
-              <img 
-                src={backImg} 
-                alt="Targeted Back Massage therapy suite with warm oils, heated plush bed, and ambient lighting at Tropical Spa Yelahanka" 
+              <img
+                src={backImg}
+                alt="30-Min Express Back, Neck & Shoulder Massage in private suite at Tropical Spa Yelahanka"
                 loading="lazy"
                 decoding="async"
                 width="480"
@@ -167,154 +335,35 @@ export const BackMassage = () => {
           </div>
         </section>
 
-        {/* 2. Detailed Technique & The Experience (3 Visual Pillars) */}
-        <section style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2>Detailed Technique &amp; The Experience</h2>
-            <p>Anatomically precise posterior chain work, targeted postural muscle kneading, and endangerment zone safety.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.8rem' }}>
-            {pillars.map((p, i) => (
-              <div 
-                key={i} 
+        {/* Above-the-Fold Quick-Decision Bar */}
+        <section aria-label="Quick decision summary" style={{ marginBottom: '4.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.2rem' }}>
+            {quickDecision.map((item, i) => (
+              <div
+                key={i}
                 style={{
-                  background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(20, 28, 21, 0.6) 100%)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                  borderRadius: '18px',
-                  padding: '2.2rem 1.8rem',
-                  display: 'flex',
-                  flexDirection: 'column'
+                  background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(20, 28, 21, 0.75) 100%)',
+                  border: '1px solid rgba(158, 184, 117, 0.22)',
+                  borderRadius: '14px',
+                  padding: '1.4rem 1.3rem'
                 }}
               >
-                <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--clr-btn-bg)', fontWeight: '700', marginBottom: '0.6rem' }}>
-                  {p.badge}
+                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--clr-btn-bg)', fontWeight: '700', marginBottom: '0.45rem' }}>
+                  {item.label}
                 </div>
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--clr-white)', marginBottom: '1rem', lineHeight: '1.3' }}>
-                  {p.title}
-                </h3>
-                <p style={{ fontSize: '0.96rem', lineHeight: '1.7', color: 'rgba(255, 255, 255, 0.85)', margin: 0, flex: 1 }}>
-                  {p.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Key Restorative Benefits */}
-        <section className="service-highlights-section" aria-labelledby="benefits-heading" style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2 id="benefits-heading">Key Restorative Benefits</h2>
-            <p>Concentrated posterior relief for desk strain, spinal fatigue, and paraspinal relaxation.</p>
-          </div>
-
-          <div className="highlights-grid">
-            {highlights.map((item, i) => (
-              <div 
-                key={i} 
-                className="highlight-card"
-                style={item.featured ? { gridColumn: 'span 1' } : {}}
-              >
-                <h3 className="highlight-title">
-                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {item.title}
-                </h3>
-                <p className="highlight-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 4. Therapy Durations & Pricing Structure */}
-        <section aria-labelledby="pricing-heading" style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2 id="pricing-heading">Therapy Durations &amp; Pricing Structure</h2>
-            <p>To help you choose the ideal session length for your scheduling and physical recovery needs at Tropical Spa Yelahanka, we offer tailored duration options:</p>
-          </div>
-
-          <div className="service-price-cards" style={{ maxWidth: '900px', margin: '0 auto' }}>
-            {packages.map((pkg, i) => (
-              <div 
-                key={i} 
-                className="price-card" 
-                style={{ 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'space-between',
-                  position: 'relative',
-                  border: pkg.popular ? '1px solid var(--clr-btn-bg)' : '1px solid rgba(255, 255, 255, 0.08)',
-                  background: pkg.popular ? 'linear-gradient(145deg, rgba(158, 184, 117, 0.08) 0%, rgba(20, 28, 21, 0.8) 100%)' : 'rgba(255, 255, 255, 0.03)'
-                }}
-              >
-                {pkg.popular && (
-                  <div style={{ position: 'absolute', top: '-12px', right: '20px', background: 'var(--clr-btn-bg)', color: 'var(--clr-btn-text)', fontSize: '0.75rem', fontWeight: '800', textTransform: 'uppercase', padding: '0.25rem 0.8rem', borderRadius: '12px', letterSpacing: '0.05em' }}>
-                    ✦ Most Recommended
-                  </div>
-                )}
-                
-                <div>
-                  <div className="price-duration">{pkg.duration}</div>
-                  <h3 style={{ fontSize: '1.35rem', color: 'var(--clr-white)', marginBottom: '0.4rem' }}>{pkg.title}</h3>
-                  <div style={{ color: 'var(--clr-btn-bg)', fontSize: '0.92rem', fontWeight: '600', marginBottom: '1.2rem' }}>{pkg.label}</div>
-                  <p style={{ fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.82)', lineHeight: '1.6', marginBottom: '2rem' }}>{pkg.desc}</p>
-                </div>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                  <Link 
-                    to="/pricing/" 
-                    className="btn"
-                    style={{ width: '100%', minHeight: '46px', fontSize: '0.95rem' }}
-                  >
-                    View Menu &amp; Package Options &rarr;
-                  </Link>
-                  <Button 
-                    href={links.whatsappUrl(`Hello Tropical Spa! I would like to book the ${pkg.duration} Back Massage.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cta-outline"
-                    style={{ width: '100%', minHeight: '40px', fontSize: '0.9rem' }}
-                  >
-                    Book on WhatsApp
-                  </Button>
+                <div style={{ fontSize: '0.95rem', color: 'var(--clr-white)', lineHeight: '1.5', fontWeight: '500' }}>
+                  {item.value}
                 </div>
               </div>
             ))}
           </div>
-
-          <p style={{ textAlign: 'center', color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.9rem', fontStyle: 'italic', marginTop: '1.8rem' }}>
-            *All pricing includes a private intake consultation, premium warm botanical oils, professional draping, and post-session organic herbal tea service.*
-          </p>
         </section>
 
-        {/* 5. Luxury Gift Voucher Incentive */}
-        <section style={{ marginBottom: '4.5rem', background: 'linear-gradient(135deg, rgba(20, 28, 21, 0.95) 0%, rgba(30, 40, 31, 0.9) 100%)', border: '1px solid rgba(158, 184, 117, 0.25)', borderRadius: '20px', padding: '2.5rem 2rem', textAlign: 'center' }}>
-          <div style={{ display: 'inline-block', background: 'var(--clr-btn-bg)', color: 'var(--clr-btn-text)', padding: '0.35rem 1rem', borderRadius: '16px', fontSize: '0.8rem', fontWeight: '800', textTransform: 'uppercase', marginBottom: '1rem', letterSpacing: '0.06em' }}>
-            🎁 Special Welcome Voucher
-          </div>
-          <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--clr-white)', marginBottom: '0.8rem' }}>
-            Claim Your ₹1,000 Special Gift Voucher
-          </h3>
-          <p style={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: '650px', margin: '0 auto 1.5rem', lineHeight: '1.6', fontSize: '1rem' }}>
-            Experience our certified therapists, premium private suites, and complimentary beverages with our 100% money-back satisfaction guarantee.
-          </p>
-          <a
-            href={links.whatsappUrl("Hello Tropical Spa! I would like to claim the special gift voucher of Rs.1000 and book a Back Massage appointment.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-            style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}
-          >
-            Claim ₹1,000 Voucher on WhatsApp
-          </a>
-        </section>
-
-        {/* 6. What to Expect & Session Journey */}
+        {/* 2. What to Expect During Your 30-Minute Express Ritual */}
         <section style={{ marginBottom: '4.5rem' }}>
           <div className="section-header-center">
-            <h2>What to Expect &amp; Session Journey</h2>
-            <p>From the moment you step into Tropical Spa in Yelahanka, your comfort, privacy, and well-being are managed with complete professionalism:</p>
+            <h2>What to Expect During Your 30-Minute Express Ritual</h2>
+            <p>Every minute inside your suite is spent working directly on your upper, mid, and lower back—no rushed setup and no wasted time.</p>
           </div>
 
           <div className="voucher-steps" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
@@ -328,16 +377,164 @@ export const BackMassage = () => {
           </div>
         </section>
 
-        {/* 7. Local FAQ Section */}
+        {/* 3. Transparent Pricing and Session Durations */}
+        <section aria-labelledby="pricing-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="pricing-heading">Transparent Pricing and Session Durations</h2>
+            <p>Whether you are checking a <strong>30 min back massage price in Yelahanka Bangalore</strong> for a quick weekday break or weighing a longer upgrade today, every rate is clear upfront.</p>
+          </div>
+
+          <div className="pricing-table-wrap" style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+            <table className="pricing-table">
+              <thead>
+                <tr>
+                  <th>Service Option</th>
+                  <th>Duration</th>
+                  <th>Coverage Area</th>
+                  <th>Standard Rate (INR)</th>
+                  <th>First-Visit Price (With ₹1,000 Voucher)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row, i) => (
+                  <tr key={i}>
+                    <td style={{ fontWeight: '700', color: i === 0 ? 'var(--clr-btn-bg)' : 'var(--clr-white)' }}>{row.option}</td>
+                    <td>{row.duration}</td>
+                    <td style={{ color: 'rgba(255, 255, 255, 0.85)' }}>{row.area}</td>
+                    <td style={{ fontWeight: '700', color: 'var(--clr-white)' }}>{row.standard}</td>
+                    <td style={{ color: i === 0 ? 'rgba(255, 255, 255, 0.65)' : 'var(--clr-btn-bg)', fontWeight: i === 0 ? '400' : '700' }}>{row.firstVisit}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p style={{ textAlign: 'center', color: 'rgba(255, 255, 255, 0.78)', fontSize: '0.92rem', maxWidth: '780px', margin: '0 auto 1.5rem', lineHeight: '1.6' }}>
+            <strong>Welcome Voucher Rule:</strong> Our flat ₹1,000 first-time welcome voucher applies strictly to qualifying 60- and 90-minute full-body therapies. It does not apply to a standalone 30-minute express back session—however, first-time visitors can upgrade to a 60-minute Deep Tissue or Swedish massage (or pair this 30-minute Back Massage with a qualifying full-body session) to unlock ₹1,000 OFF.
+          </p>
+
+          <div className="cta-button-group" style={{ justifyContent: 'center' }}>
+            <Button
+              href={links.whatsappUrl(whatsappBookingMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              Book 30-Min Back Massage on WhatsApp &rarr;
+            </Button>
+            <Link to="/pricing/" className="btn cta-outline">
+              View Full Menu &amp; Pricing
+            </Link>
+          </div>
+        </section>
+
+        {/* 4. Who Is This Express Back Massage Best For? */}
+        <section className="service-highlights-section" aria-labelledby="ideal-for-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="ideal-for-heading">Who Is This Express Back Massage Best For?</h2>
+            <p>If you have been searching for a <strong>30 min express back massage near me</strong> that genuinely fits a busy Bengaluru weekday, this session is designed for you:</p>
+          </div>
+
+          <div className="highlights-grid">
+            {idealFor.map((item, i) => (
+              <div key={i} className="highlight-card">
+                <h3 className="highlight-title">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {item.title}
+                </h3>
+                <p className="highlight-desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. 30-Min Express Back Massage vs. 60-Min Full-Body Deep Tissue */}
+        <section aria-labelledby="comparison-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="comparison-heading">30-Min Express Back Massage vs. 60-Min Full-Body Deep Tissue</h2>
+            <p>Still comparing a <strong>back massage vs deep tissue full body massage</strong>? Use this quick table to choose the right session length:</p>
+          </div>
+
+          <div className="pricing-table-wrap" style={{ overflowX: 'auto', marginBottom: '1rem' }}>
+            <table className="pricing-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>30-Min Express Back Massage</th>
+                  <th>60-Min Full-Body Deep Tissue Massage</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row, i) => (
+                  <tr key={i}>
+                    <td style={{ fontWeight: '600', color: 'var(--clr-white)' }}>{row.feature}</td>
+                    <td style={{ color: 'var(--clr-btn-bg)', fontWeight: '500' }}>{row.express}</td>
+                    <td style={{ color: 'rgba(255, 255, 255, 0.85)' }}>{row.deepTissue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 6. Why Choose Tropical Spa Yelahanka */}
+        <section style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2>Why Choose Tropical Spa Yelahanka</h2>
+            <p>Skip living-room setup friction and home noise—step into an acoustically isolated private suite built for quiet rest.</p>
+          </div>
+
+          <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.07)', borderRadius: '18px', padding: '2rem', marginBottom: '2.5rem', lineHeight: '1.7', color: 'rgba(255, 255, 255, 0.88)' }}>
+            <p style={{ marginBottom: '1rem' }}>
+              Every room includes an <strong>attached hot shower with luxury toiletries and fresh towels</strong>, pure cold-pressed organic oils, spine-safe pressure control, <strong>background-verified certified male and female therapists</strong>, and our <strong>100% money-back satisfaction guarantee</strong>.
+            </p>
+            <p style={{ margin: 0 }}>
+              Situated directly on Doddaballapura Main Road (1st Floor, Building No. 1, ACSS Complex, next to Nice Mart) with ample highway parking, we are under 5 minutes from Yelahanka New Town. Guests across North Bengaluru rely on us for a <strong>targeted back massage Kogilu Cross Vidyaranyapura</strong> or a <strong>quick shoulder and upper back massage Sahakarnagar Jakkur</strong>, as well as an easy post-work stop from Hebbal and Manyata Tech Park—open daily from 10:00 AM to 9:00 PM.
+            </p>
+          </div>
+
+          <div className="section-header-center" style={{ marginBottom: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.5rem', color: 'var(--clr-white)' }}>Complementary Add-Ons and Similar Therapies</h3>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+            {addOns.map((addon, i) => (
+              <Link
+                key={i}
+                to={addon.path}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '16px',
+                  padding: '1.6rem',
+                  textDecoration: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div>
+                  <h4 style={{ color: 'var(--clr-btn-bg)', fontSize: '1.1rem', marginBottom: '0.6rem' }}>{addon.title}</h4>
+                  <p style={{ color: 'rgba(255, 255, 255, 0.82)', fontSize: '0.92rem', lineHeight: '1.6', marginBottom: '1rem' }}>{addon.desc}</p>
+                </div>
+                <span style={{ color: 'var(--clr-white)', fontSize: '0.88rem', fontWeight: '600' }}>Explore Therapy &rarr;</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. Six Buyer-Objection FAQs */}
         <section className="faq-accordion-section" aria-labelledby="faq-heading" style={{ marginBottom: '2rem' }}>
           <h2 id="faq-heading" className="faq-title-center">Frequently Asked Questions</h2>
-          
+
           <div className="faq-list-wrap">
             {faqs.map((faq, i) => (
               <div key={i} className={openFaq === i ? "faq-item-card open" : "faq-item-card"}>
-                <button 
-                  type="button" 
-                  className="faq-question-btn" 
+                <button
+                  type="button"
+                  className="faq-question-btn"
                   onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                 >
                   <span>{faq.q}</span>

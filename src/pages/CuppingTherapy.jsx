@@ -5,159 +5,297 @@ import { Button } from '../components/Button';
 import { spaConfig } from '../config/spaConfig';
 import cuppingImg from '../assets/cupping-therapy-spa.jpg';
 
+const pageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://tropicalspa.in/services/cupping-therapy/#service",
+      "name": "Dry & Gliding Cupping Therapy in Yelahanka",
+      "serviceType": "Non-Invasive Dry Cupping Therapy and Myofascial Decompression",
+      "description": "Strictly non-invasive dry static and oiled gliding vacuum cupping therapy in Yelahanka, Bengaluru, performed with warm sweet almond or coconut oil inside acoustically isolated private suites with attached hot showers.",
+      "url": "https://tropicalspa.in/services/cupping-therapy/",
+      "areaServed": [
+        { "@type": "Place", "name": "Yelahanka, Bengaluru" },
+        { "@type": "Place", "name": "Yelahanka New Town" },
+        { "@type": "Place", "name": "Doddaballapura Main Road" },
+        { "@type": "Place", "name": "Kogilu Cross" },
+        { "@type": "Place", "name": "Sahakarnagar" },
+        { "@type": "Place", "name": "Jakkur" },
+        { "@type": "Place", "name": "Vidyaranyapura" },
+        { "@type": "Place", "name": "Hebbal" },
+        { "@type": "Place", "name": "Manyata Tech Park" }
+      ],
+      "provider": {
+        "@type": "DaySpa",
+        "name": "Tropical Spa Yelahanka",
+        "url": "https://tropicalspa.in/",
+        "telephone": "+919550366963",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "1st Floor, Building No. 1, ACSS Complex, Doddaballapura Main Rd, next to Nice Mart",
+          "addressLocality": "Yelahanka, Bengaluru",
+          "addressRegion": "KA",
+          "postalCode": "560064",
+          "addressCountry": "IN"
+        },
+        "openingHours": "Mo-Su 10:00-21:00"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Dry Cupping Therapy Options",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "20-Minute Dry Cupping Therapy Add-On",
+            "description": "Strictly non-invasive static and gliding dry vacuum cupping add-on. Standalone add-on not eligible for the ₹1,000 first-time welcome voucher; pair with a qualifying 60- or 90-minute full-body massage.",
+            "price": "1300",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock",
+            "url": "https://tropicalspa.in/services/cupping-therapy/"
+          }
+        ]
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://tropicalspa.in/services/cupping-therapy/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this non-invasive dry cupping or wet Hijama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tropical Spa offers strictly non-invasive dry static and oiled gliding vacuum cupping only. There are zero incisions, no blades, and no bloodletting (wet Hijama). Our therapists use gentle negative-pressure suction with warm sweet almond or coconut oil to lift tight muscles comfortably inside a private spa suite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does dry cupping hurt, and how long do the circular marks last?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dry cupping should not cause sharp pain. Most guests feel a firm, warm pulling sensation that eases quickly into relief, and your therapist adjusts suction intensity immediately to match your comfort. Temporary round marks look like light bruises but are not muscle injuries; most fade within 3 to 7 days, while darker marks can occasionally take up to two weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the exact price for the 20-minute add-on vs. the 75-minute combo, and does the ₹1,000 welcome voucher apply?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our 20-Minute Dry Cupping Add-On is ₹1,300. The flat ₹1,000 first-time welcome voucher applies to qualifying 60- and 90-minute full-body therapies (such as Swedish ₹1,600 / Deep Tissue ₹2,100 after ₹1,000 off) and does not apply to a standalone 20-minute add-on. Pair your cupping add-on with any qualifying 60- or 90-minute session to unlock ₹1,000 off on your first visit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I shower immediately after cupping, and who should avoid cupping therapy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because suction leaves skin temporarily sensitive, aftercare guidance recommends waiting 2 to 4 hours before taking a very hot or ice-cold shower directly over cupped marks, and avoiding saunas or extreme AC drafts. If you wish to freshen up inside your attached suite shower right after your massage, use gentle lukewarm water and pat rather than scrub the area. Avoid cupping (or obtain medical clearance first) if you are pregnant, take blood thinners, have a bleeding disorder, anemia, blood clots or stroke history, a pacemaker, active skin infections, open wounds, eczema or psoriasis flares, varicose veins, fragile skin, or a fever."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are male and female therapists available, and are the suites completely private?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Tropical Spa employs background-verified, certified male and female therapists. Every session takes place inside an acoustically isolated, climate-controlled private suite with an attached hot shower, luxury toiletries, sterilized linens, and strict modesty draping protocols throughout."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I book or pair cupping with Deep Tissue or Swedish Massage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Message us on WhatsApp at +91 95503 66963 or call between 10:00 AM and 9:00 PM. Let our desk know whether you want the 20-minute cupping add-on paired with a 60- or 90-minute Swedish or Deep Tissue Massage (unlocking your ₹1,000 welcome voucher on qualifying first visits) or the 75-minute Ultimate Full-Body Structural Reset, along with your preferred time slot."
+          }
+        }
+      ]
+    }
+  ]
+};
+
 export const CuppingTherapy = () => {
-  const { business, links } = spaConfig;
+  const { links } = spaConfig;
   const [openFaq, setOpenFaq] = useState(0);
 
-  const pillars = [
-    {
-      badge: "Static & Dynamic Methods",
-      title: "Stationary Placement & Dynamic Fascial Glides",
-      desc: "At Tropical Spa Yelahanka, our Cupping Therapy is administered with expert precision, anatomical care, and gentle luxury. Your ritual unfolds in a private, climate-controlled therapy suite bathed in soft lighting and subtle botanical aromatics. Your therapist begins by applying a warm, lubricating carrier oil—such as cold-pressed sweet almond or pure coconut oil—to prepare the skin barrier. Using specialized silicone, glass, or medical-grade vacuum cups, your therapist creates controlled negative pressure over key paraspinal muscle beds, shoulders, or lower back regions. The therapy is performed using two distinct methods: Static Cupping, where cups remain stationary on hypertonic trigger points for 5 to 10 minutes to relieve localized tightness, and Gliding (Dynamic) Cupping, where lubricated cups are moved smoothly along fascial pathways in long, continuous strokes."
-    },
-    {
-      badge: "Myofascial Decompression",
-      title: "Outward Vacuum Lifting & Fascial Release",
-      desc: "The scientific mechanism of cupping therapy relies on mechanical myofascial decompression and microvascular expansion. Unlike standard compression massages that press downward into muscle tissue, cupping creates a gentle vacuum that lifts skin and superficial fascial sheets away from the underlying muscle bellies. This negative pressure expands local capillary beds, increases localized tissue oxygenation, and accelerates microvascular blood perfusion."
-    },
-    {
-      badge: "Microvascular Recovery",
-      title: "Oxygen Surging & Adhesion Dissolution",
-      desc: "As blood flow surges into previously restricted areas, it brings vital oxygen and nutrients while flushing away metabolic waste. The treatment produces a distinctive, soothing pulling sensation that releases stubborn fascial adhesions and restores natural movement."
-    }
-  ];
-
-  const highlights = [
-    {
-      title: "1. Deep Myofascial Decompression & Knot Release",
-      desc: "By creating outward negative pressure, cupping physically lifts restricted fascial layers away from underlying muscle bellies, unbinding stubborn connective tissue knots and restoring suppleness.",
-      featured: true
-    },
-    {
-      title: "2. Enhanced Local Microvascular Circulation",
-      desc: "The vacuum effect expands local capillary beds, triggering a surge of fresh, oxygenated blood flow directly to ischemic, hypertonic tissue zones to accelerate natural recovery.",
-    },
-    {
-      title: "3. Relief for Chronic Back, Shoulder & Neck Stiffness",
-      desc: "Targeted suction along paraspinal and scapular muscle groups releases persistent tightness caused by long desk hours, poor posture, and commuting fatigue."
-    },
-    {
-      title: "4. Natural Pain-Gate Modulation & Tissue Ease",
-      desc: "Decompressing hyperirritable tissue beds alters peripheral nerve signaling and desensitizes nociceptors, providing effective non-pharmacological relief for chronic muscular aches."
-    },
-    {
-      title: "5. Deep Somatic Relaxation & Nervous System Calm",
-      desc: "The steady, warm suction and gentle decompression soothe low-threshold mechanoreceptors, shifting your central nervous system out of \"fight-or-flight\" stress and into parasympathetic rest."
-    }
-  ];
-
-  const packages = [
-    { 
-      duration: "45-Minute Session", 
-      title: "45-Minute Focused Cupping Therapy",
-      label: "Regional Fascial Decompression",
-      desc: "A targeted, high-intent session focusing on primary problem zones—such as the upper back, shoulders, or lower back. Includes oil warming, static and gliding cupping, and a light massage finish.",
-      popular: false
-    },
-    { 
-      duration: "75-Minute Ritual", 
-      title: "75-Minute Cupping & Deep Tissue Fusion Ritual",
-      label: "Ultimate Full-Body Structural Reset",
-      desc: "Our recommended signature experience. This extended ritual combines a 45-minute Deep Tissue or Swedish Massage to warm and loosen muscle beds, followed by 30 minutes of targeted static and gliding cupping across the entire back and legs.",
-      popular: true
-    }
+  const quickDecision = [
+    { label: "Duration", value: "20 Min Add-On / 75 Min Structural Reset" },
+    { label: "Starting Price (INR)", value: "₹1,300 (20-Min Add-On)" },
+    { label: "Cupping Style", value: "Strictly Non-Invasive Dry & Gliding Vacuum Cups (Zero Incisions)" },
+    { label: "Suite Facility", value: "Soundproof Private Suite + Attached Hot Shower" }
   ];
 
   const journeySteps = [
     {
       step: "01",
-      title: "Pre-Therapy Screening & Intake",
-      desc: "You are greeted in our peaceful reception lounge with a refreshing towel and beverage. Before your session, you will complete a brief consultation to discuss your target tension areas and health history. We carefully screen for contraindications—such as use of blood thinners (anticoagulants), bleeding disorders, active skin lesions, or severe fragile skin—to ensure absolute safety."
+      title: "Quick Safety and Health Screening",
+      desc: "You are welcomed with a refreshing drink and a brief, private chat about where you feel tight. Before any cup touches your skin, our therapist screens for health considerations—such as blood-thinning medicines, bleeding disorders, pregnancy, active skin irritation, or fragile skin—to make sure cupping is safe for you."
     },
     {
       step: "02",
-      title: "Private Suite & Modesty Draping",
-      desc: "You will be escorted to a private, ambient therapy suite equipped with soft lighting, warm linens, and soothing music. You disrobe to your comfort level in privacy and lie beneath fresh, soft sheets. Our therapists strictly observe international professional draping protocols throughout the service."
+      title: "Choosing Static Suction or Oiled Gliding Cups",
+      desc: "Inside your acoustically isolated private suite with fresh linens and full modesty draping, your therapist warms cold-pressed sweet almond or pure coconut oil over your back, shoulders, or tight leg muscles. Depending on your comfort, they use static cupping (resting steadily for 5–10 minutes) or gliding cupping (moving smoothly in long strokes)."
     },
     {
       step: "03",
-      title: "The Cupping Session",
-      desc: "Your therapist applies warm oil and places or glides the vacuum cups across target areas. You will feel a firm, tight pulling sensation as the tissues lift, which quickly settles into a warm, deeply relaxing ache. Suction intensity is continuously calibrated to match your exact comfort level."
+      title: "Controlled Vacuum Lifting and Gentle Release",
+      desc: "Rather than pressing downward into sore muscles, negative-pressure suction lifts the skin and tight upper layers gently upward. You will feel a firm, warm pulling sensation that settles quickly—never sharp pain. Your therapist checks in throughout and adjusts the suction level the instant you want it lighter."
     },
     {
       step: "04",
-      title: "Post-Therapy Care & Relaxation Lounge",
-      desc: "Following your session, the cups are removed, and the area is cleansed with warm towels before you enjoy a cup of organic herbal tea in our lounge. Your therapist will provide aftercare advice, reminding you to stay hydrated and keep the treated area covered and warm."
+      title: "Warm Towel Cleanse, Aftercare, and Private Refresh",
+      desc: "Once the cups are gently removed, the area is wiped with warm towels before you enjoy complimentary herbal tea. Your therapist shares simple aftercare tips—stay hydrated, keep the treated skin warm and covered, and wait 2–4 hours before taking a very hot or cold shower directly over freshly cupped spots."
+    }
+  ];
+
+  const pricingRows = [
+    {
+      option: "Dry Cupping Therapy Add-On",
+      duration: "20 Minutes",
+      included: "Health screening, warm sweet almond or coconut oil, static & gliding dry vacuum cupping on 1–2 tight zones, warm towel finish, herbal tea",
+      price: "₹1,300"
+    },
+    {
+      option: "Ultimate Full-Body Structural Reset",
+      duration: "75 Minutes (45 Min Deep Tissue or Swedish + 30 Min Cupping)",
+      included: "Full-body massage paired with extended gliding and static dry cupping, suite privacy, attached shower access, herbal tea",
+      price: "Ask on WhatsApp"
+    }
+  ];
+
+  const idealFor = [
+    {
+      title: "Gym-Goers and Runners around Yelahanka New Town & Jakkur",
+      desc: "Eases heavy gym soreness and tight calves, hamstrings, or shoulders after strength training and morning runs."
+    },
+    {
+      title: "Desk and IT Professionals from Manyata Tech Park & Hebbal",
+      desc: "Releases stiff necks, hunched upper backs, and tight shoulder blades caused by long laptop hours and Outer Ring Road traffic."
+    },
+    {
+      title: "Guests Recovering from Heavy Workouts",
+      desc: "Supports post-workout recovery with gentle outward suction when tight muscles feel locked up."
+    },
+    {
+      title: "Anyone Pairing Suction Release with Massage",
+      desc: "Ideal if you want to lift tight upper-back bands before or after relaxing flowing strokes without adding heavier elbow pressure."
+    }
+  ];
+
+  const comparisonRows = [
+    {
+      feature: "Core Technique",
+      cupping: "Outward vacuum suction using stationary or oiled gliding cups",
+      deepTissue: "Slow, firm inward pressure using thumbs, knuckles, and forearms"
+    },
+    {
+      feature: "Sensation",
+      cupping: "Warm, tight pulling lift; generally gentle and soothing",
+      deepTissue: "Firm to intense pressure working deep into knots"
+    },
+    {
+      feature: "Visible Marks",
+      cupping: "Temporary circular marks fading in 3–7 days (occasionally up to 2 weeks)",
+      deepTissue: "Usually no visible skin marks"
+    },
+    {
+      feature: "Best Paired With",
+      cupping: "45- or 60-minute Swedish or Deep Tissue session",
+      deepTissue: "20-minute Dry Cupping add-on for stubborn areas"
+    }
+  ];
+
+  const addOns = [
+    {
+      title: "Deep Tissue Massage (60 Min)",
+      desc: "Prefer firm, hands-on thumb, knuckle, and forearm work to break down long-standing knots? Explore our Deep Tissue Massage in Yelahanka (from ₹2,100 first visit for 60 minutes).",
+      path: "/services/deep-tissue-massage/"
+    },
+    {
+      title: "Classic Swedish Massage (60 Min)",
+      desc: "Looking for gentle, flowing oil strokes to quiet your mind and ease everyday tension? Pair cupping with our Swedish Massage in Yelahanka (from ₹1,600 first visit for 60 minutes).",
+      path: "/services/swedish-massage/"
+    },
+    {
+      title: "30-Minute Back Massage",
+      desc: "Short on time between meetings or workouts? Target your upper, mid, and lower back quickly with our 30-Minute Back Massage (₹1,600).",
+      path: "/services/back-massage/"
     }
   ];
 
   const faqs = [
     {
-      q: "What are the circular marks left after Cupping Therapy, and how long do they take to fade?",
-      a: "The circular pink, red, or dark purple marks left after a session are temporary petechiae or ecchymosis—a normal, harmless result of sub-dermal capillary expansion and pooled cellular fluid drawn to the surface during decompression. They are completely painless, are not bruises or \"extracted toxins,\" and typically fade naturally within 3 to 10 days."
+      q: "Is this non-invasive dry cupping or wet Hijama?",
+      a: "Tropical Spa offers strictly non-invasive dry static and oiled gliding vacuum cupping only. There are zero incisions, no blades, and no bloodletting (wet Hijama). Our therapists use gentle negative-pressure suction with warm sweet almond or coconut oil to lift tight muscles comfortably inside a private spa suite."
     },
     {
-      q: "Does Cupping Therapy hurt, and what does the suction feel like?",
-      a: "Cupping therapy should never cause sharp pain. You will experience a firm, localized stretching or pulling sensation as the vacuum lifts the skin and fascia, which most guests find deeply therapeutic and relaxing. Our certified therapists continuously communicate with you to ensure suction pressure remains comfortable."
+      q: "Does dry cupping hurt, and how long do the circular marks last?",
+      a: "Dry cupping should not cause sharp pain. Most guests feel a firm, warm pulling sensation that eases quickly into relief, and your therapist adjusts suction intensity immediately to match your comfort. Temporary round marks look like light bruises but are not muscle injuries; most fade within 3 to 7 days, while darker marks can occasionally take up to two weeks."
     },
     {
-      q: "Who should avoid Cupping Therapy or exercise caution?",
-      a: "Cupping Therapy is strictly contraindicated for individuals taking prescription blood thinners (anticoagulants), those with hemophilia, active deep vein thrombosis (DVT), severe fragile skin, open wounds, active skin infections, or during pregnancy over the abdomen and lower back. If you have health concerns, our Yelahanka team will help recommend safe alternative massage modalities."
+      q: "What is the exact price for the 20-minute add-on vs. the 75-minute combo, and does the ₹1,000 welcome voucher apply?",
+      a: "Our 20-Minute Dry Cupping Add-On is ₹1,300. The flat ₹1,000 first-time welcome voucher applies to qualifying 60- and 90-minute full-body therapies (such as Swedish ₹1,600 / Deep Tissue ₹2,100 after ₹1,000 off) and does not apply to a standalone 20-minute add-on. Pair your cupping add-on with any qualifying 60- or 90-minute session to unlock ₹1,000 off on your first visit."
     },
     {
-      q: "Where is Tropical Spa located in Yelahanka, and is parking available?",
-      a: "Tropical Spa is centrally located in Yelahanka, North Bengaluru, with quick access from Yelahanka New Town, Kogilu Cross, Judicial Layout, and Bellary Road. We provide dedicated, hassle-free parking facilities for all our guests, ensuring a seamless and stress-free visit."
+      q: "Can I shower immediately after cupping, and who should avoid cupping therapy?",
+      a: "Because suction leaves skin temporarily sensitive, aftercare guidance recommends waiting 2 to 4 hours before taking a very hot or ice-cold shower directly over cupped marks, and avoiding saunas or extreme AC drafts. If you wish to freshen up inside your attached suite shower right after your massage, use gentle lukewarm water and pat—do not scrub—the area. Avoid cupping (or get medical clearance first) if you are pregnant, take blood thinners, have a bleeding disorder, anemia, blood clots or stroke history, a pacemaker, active skin infections, open wounds, eczema or psoriasis flares, varicose veins, fragile skin, or a fever."
+    },
+    {
+      q: "Are male and female therapists available, and are the suites completely private?",
+      a: "Yes. Tropical Spa employs background-verified, certified male and female therapists. Every session takes place inside an acoustically isolated, climate-controlled private suite with an attached hot shower, luxury toiletries, sterilized linens, and strict modesty draping protocols throughout."
+    },
+    {
+      q: "How do I book or pair cupping with Deep Tissue or Swedish Massage?",
+      a: "Simply message us on WhatsApp at +91 95503 66963 or call between 10:00 AM and 9:00 PM. Let our desk know whether you want the 20-minute cupping add-on paired with a 60- or 90-minute Swedish or Deep Tissue Massage (unlocking your ₹1,000 welcome voucher on qualifying first visits) or the 75-minute Ultimate Full-Body Structural Reset, along with your preferred time slot."
     }
   ];
 
+  const whatsappBookingMsg = "Hi Tropical Spa, I would like to book Non-Invasive Dry & Gliding Cupping Therapy (₹1,300 for 20-Min Add-On) in Yelahanka. Please share available slots and ₹1,000 welcome voucher eligibility if pairing with a 60/90-min massage.";
+
   return (
     <div>
-      <SeoMeta 
-        title="Cupping Therapy in Yelahanka, Bengaluru | Tropical Spa"
-        description="Release stubborn myofascial knots and back stiffness with negative pressure Cupping Therapy at Tropical Spa Yelahanka. Book now: +91 95503 66963."
+      <SeoMeta
+        title="Dry Cupping Therapy in Yelahanka (₹1,300) | Tropical Spa"
+        description="Non-invasive dry cupping therapy in Yelahanka from ₹1,300. Ease stiff shoulders & back on Doddaballapura Rd with private hot showers. Book on WhatsApp!"
         canonical="https://tropicalspa.in/services/cupping-therapy/"
+        schema={pageSchema}
       />
 
       <div className="page-container">
-        
+
         {/* 1. Hero Banner */}
         <section className="service-hero-banner" aria-labelledby="cupping-h1">
           <div className="service-banner-content">
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(158, 184, 117, 0.12)', border: '1px solid rgba(158, 184, 117, 0.25)', borderRadius: '20px', padding: '0.35rem 1rem', marginBottom: '1.2rem', color: 'var(--clr-btn-bg)', fontSize: '0.82rem', fontWeight: '700', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-              ✦ Negative Pressure Fascial Decompression &amp; Somatic Ease | Yelahanka
+              ✦ Strictly Non-Invasive Dry &amp; Gliding Vacuum Cups | Yelahanka
             </div>
-            
+
             <h1 id="cupping-h1" style={{ lineHeight: '1.2', marginBottom: '1.2rem' }}>
-              Cupping Therapy in Yelahanka, Bengaluru | Tropical Spa
+              Dry &amp; Gliding Cupping Therapy for Muscle Recovery in Yelahanka
             </h1>
-            
+
             <p className="service-desc" style={{ marginBottom: '1.2rem' }}>
-              Step into an ancient realm of deep fascial decompression, somatic renewal, and peaceful luxury at <strong>Tropical Spa</strong>, North Bengaluru’s premier destination for clinical bodywork, holistic wellness, and restorative care. If you are searching for an exceptional <strong>spa in Yelahanka</strong> to break free from stubborn muscle tightness and the relentless pace of urban living, our tranquil haven offers an ideal retreat for mind and body. Ideally positioned to welcome guests from across Yelahanka New Town, Kogilu Cross, and Judicial Layout, Tropical Spa is trusted by working professionals, athletes, and local residents seeking an exceptionally effective, therapeutic <strong>massage in Yelahanka</strong> and specialized bodywork.
+              Stubborn upper-back knots, heavy gym soreness, and tight shoulders that feel stuck can make simple movements tiring—especially when heavy elbow pressure feels too intense. If you have been curious about <strong>dry cupping therapy in Yelahanka</strong> but hesitant because of confusion around wet Hijama or painful bruising, our calm, strictly non-invasive vacuum suction sessions offer a gentle way to lift tight muscles and restore easy movement inside a quiet luxury suite.
             </p>
 
-            <p className="service-desc" style={{ marginBottom: '1.8rem' }}>
-              Cupping Therapy is an ancient, vacuum-based negative pressure modality designed to lift, decompress, and release tight sub-dermal fascial layers. Rooted deeply in Traditional Chinese Medicine (TCM) and ancient Middle Eastern healing arts, this time-honored treatment reverses the inward pressure of traditional massage by gently drawing tissue outward into specialized suction cups. Whether you are dealing with chronic upper back stiffness from long hours working along the Bellary Road tech corridors, recovering from athletic training, or seeking deep physical release, Tropical Spa invites you to experience targeted, transformative care in ultimate comfort.
-            </p>
-            
-            {/* Single Action CTA */}
             <div className="cta-button-group" style={{ justifyContent: 'flex-start' }}>
-              <Button 
-                href={links.whatsappUrl("Hi Tropical Spa! I would like to book a Cupping Therapy session.")}
+              <Button
+                href={links.whatsappUrl(whatsappBookingMsg)}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ padding: '0.9rem 2.5rem', fontSize: '1.1rem', boxShadow: '0 8px 24px rgba(158, 184, 117, 0.25)' }}
+                style={{ padding: '0.9rem 2.2rem', fontSize: '1.05rem', boxShadow: '0 8px 24px rgba(158, 184, 117, 0.25)' }}
               >
-                Book Now
+                Book Dry Cupping Therapy on WhatsApp (₹1,300)
               </Button>
             </div>
           </div>
-          
+
           <div className="service-image-holder">
             <picture>
               <source type="image/jpeg" srcSet={cuppingImg} />
-              <img 
-                src={cuppingImg} 
-                alt="Cupping Therapy suite with medical grade glass and silicone vacuum cups, botanical oils, and ambient lighting at Tropical Spa Yelahanka" 
+              <img
+                src={cuppingImg}
+                alt="Non-Invasive Dry and Gliding Cupping Therapy in private suite at Tropical Spa Yelahanka"
                 loading="lazy"
                 decoding="async"
                 width="480"
@@ -167,154 +305,35 @@ export const CuppingTherapy = () => {
           </div>
         </section>
 
-        {/* 2. Detailed Technique & The Experience (3 Visual Pillars) */}
-        <section style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2>Detailed Technique &amp; The Experience</h2>
-            <p>Controlled negative pressure, dynamic gliding cups, and microvascular tissue decompression.</p>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.8rem' }}>
-            {pillars.map((p, i) => (
-              <div 
-                key={i} 
+        {/* Above-the-Fold Quick-Decision Bar */}
+        <section aria-label="Quick decision summary" style={{ marginBottom: '4.5rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1.2rem' }}>
+            {quickDecision.map((item, i) => (
+              <div
+                key={i}
                 style={{
-                  background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(20, 28, 21, 0.6) 100%)',
-                  border: '1px solid rgba(255, 255, 255, 0.07)',
-                  borderRadius: '18px',
-                  padding: '2.2rem 1.8rem',
-                  display: 'flex',
-                  flexDirection: 'column'
+                  background: 'linear-gradient(145deg, rgba(255, 255, 255, 0.04) 0%, rgba(20, 28, 21, 0.75) 100%)',
+                  border: '1px solid rgba(158, 184, 117, 0.22)',
+                  borderRadius: '14px',
+                  padding: '1.4rem 1.3rem'
                 }}
               >
-                <div style={{ fontSize: '0.78rem', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--clr-btn-bg)', fontWeight: '700', marginBottom: '0.6rem' }}>
-                  {p.badge}
+                <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--clr-btn-bg)', fontWeight: '700', marginBottom: '0.45rem' }}>
+                  {item.label}
                 </div>
-                <h3 style={{ fontSize: '1.25rem', color: 'var(--clr-white)', marginBottom: '1rem', lineHeight: '1.3' }}>
-                  {p.title}
-                </h3>
-                <p style={{ fontSize: '0.96rem', lineHeight: '1.7', color: 'rgba(255, 255, 255, 0.85)', margin: 0, flex: 1 }}>
-                  {p.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 3. Key Restorative Benefits */}
-        <section className="service-highlights-section" aria-labelledby="benefits-heading" style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2 id="benefits-heading">Key Restorative Benefits</h2>
-            <p>Myofascial decompression, microvascular surging, and pain-gate sensory relief.</p>
-          </div>
-
-          <div className="highlights-grid">
-            {highlights.map((item, i) => (
-              <div 
-                key={i} 
-                className="highlight-card"
-                style={item.featured ? { gridColumn: 'span 1' } : {}}
-              >
-                <h3 className="highlight-title">
-                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                  {item.title}
-                </h3>
-                <p className="highlight-desc">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 4. Therapy Durations & Pricing Structure */}
-        <section aria-labelledby="pricing-heading" style={{ marginBottom: '4.5rem' }}>
-          <div className="section-header-center">
-            <h2 id="pricing-heading">Therapy Durations &amp; Pricing Structure</h2>
-            <p>To help you customize your visit to Tropical Spa Yelahanka, we offer tailored session options designed around your physical recovery goals:</p>
-          </div>
-
-          <div className="service-price-cards" style={{ maxWidth: '900px', margin: '0 auto' }}>
-            {packages.map((pkg, i) => (
-              <div 
-                key={i} 
-                className="price-card" 
-                style={{ 
-                  display: 'flex', 
-                  flexDirection: 'column', 
-                  justifyContent: 'space-between',
-                  position: 'relative',
-                  border: pkg.popular ? '1px solid var(--clr-btn-bg)' : '1px solid rgba(255, 255, 255, 0.08)',
-                  background: pkg.popular ? 'linear-gradient(145deg, rgba(158, 184, 117, 0.08) 0%, rgba(20, 28, 21, 0.8) 100%)' : 'rgba(255, 255, 255, 0.03)'
-                }}
-              >
-                {pkg.popular && (
-                  <div style={{ position: 'absolute', top: '-12px', right: '20px', background: 'var(--clr-btn-bg)', color: 'var(--clr-btn-text)', fontSize: '0.75rem', fontWeight: '800', textTransform: 'uppercase', padding: '0.25rem 0.8rem', borderRadius: '12px', letterSpacing: '0.05em' }}>
-                    ✦ Signature Experience
-                  </div>
-                )}
-                
-                <div>
-                  <div className="price-duration">{pkg.duration}</div>
-                  <h3 style={{ fontSize: '1.35rem', color: 'var(--clr-white)', marginBottom: '0.4rem' }}>{pkg.title}</h3>
-                  <div style={{ color: 'var(--clr-btn-bg)', fontSize: '0.92rem', fontWeight: '600', marginBottom: '1.2rem' }}>{pkg.label}</div>
-                  <p style={{ fontSize: '0.92rem', color: 'rgba(255, 255, 255, 0.82)', lineHeight: '1.6', marginBottom: '2rem' }}>{pkg.desc}</p>
-                </div>
-                
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                  <Link 
-                    to="/pricing/" 
-                    className="btn"
-                    style={{ width: '100%', minHeight: '46px', fontSize: '0.95rem' }}
-                  >
-                    View Menu &amp; Package Options &rarr;
-                  </Link>
-                  <Button 
-                    href={links.whatsappUrl(`Hello Tropical Spa! I would like to book the ${pkg.duration} Cupping Therapy.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="cta-outline"
-                    style={{ width: '100%', minHeight: '40px', fontSize: '0.9rem' }}
-                  >
-                    Book on WhatsApp
-                  </Button>
+                <div style={{ fontSize: '0.95rem', color: 'var(--clr-white)', lineHeight: '1.5', fontWeight: '500' }}>
+                  {item.value}
                 </div>
               </div>
             ))}
           </div>
-
-          <p style={{ textAlign: 'center', color: 'rgba(255, 255, 255, 0.7)', fontSize: '0.9rem', fontStyle: 'italic', marginTop: '1.8rem' }}>
-            *All session rates include a private pre-treatment consultation, specialized vacuum cups, warm carrier oils, and post-session organic herbal tea service.*
-          </p>
         </section>
 
-        {/* 5. Luxury Gift Voucher Incentive */}
-        <section style={{ marginBottom: '4.5rem', background: 'linear-gradient(135deg, rgba(20, 28, 21, 0.95) 0%, rgba(30, 40, 31, 0.9) 100%)', border: '1px solid rgba(158, 184, 117, 0.25)', borderRadius: '20px', padding: '2.5rem 2rem', textAlign: 'center' }}>
-          <div style={{ display: 'inline-block', background: 'var(--clr-btn-bg)', color: 'var(--clr-btn-text)', padding: '0.35rem 1rem', borderRadius: '16px', fontSize: '0.8rem', fontWeight: '800', textTransform: 'uppercase', marginBottom: '1rem', letterSpacing: '0.06em' }}>
-            🎁 Special Welcome Voucher
-          </div>
-          <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', color: 'var(--clr-white)', marginBottom: '0.8rem' }}>
-            Claim Your ₹1,000 Special Gift Voucher
-          </h3>
-          <p style={{ color: 'rgba(255, 255, 255, 0.85)', maxWidth: '650px', margin: '0 auto 1.5rem', lineHeight: '1.6', fontSize: '1rem' }}>
-            Experience our certified therapists, premium private suites, and complimentary beverages with our 100% money-back satisfaction guarantee.
-          </p>
-          <a
-            href={links.whatsappUrl("Hello Tropical Spa! I would like to claim the special gift voucher of Rs.1000 and book a Cupping Therapy appointment.")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn"
-            style={{ padding: '0.75rem 2rem', fontSize: '1rem' }}
-          >
-            Claim ₹1,000 Voucher on WhatsApp
-          </a>
-        </section>
-
-        {/* 6. What to Expect & Session Journey */}
+        {/* 2. What to Expect During Your Dry and Gliding Cupping Ritual */}
         <section style={{ marginBottom: '4.5rem' }}>
           <div className="section-header-center">
-            <h2>What to Expect &amp; Session Journey</h2>
-            <p>From the moment you step into Tropical Spa in Yelahanka, every phase of your treatment is managed with complete professionalism, safety, and care:</p>
+            <h2>What to Expect During Your Dry and Gliding Cupping Ritual</h2>
+            <p>Every session follows four unhurried steps designed for complete comfort, privacy, and hygiene on Doddaballapura Main Road:</p>
           </div>
 
           <div className="voucher-steps" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
@@ -328,16 +347,163 @@ export const CuppingTherapy = () => {
           </div>
         </section>
 
-        {/* 7. Local FAQ Section */}
+        {/* 3. Transparent Cupping Therapy Pricing and Duration */}
+        <section aria-labelledby="pricing-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="pricing-heading">Transparent Cupping Therapy Pricing and Duration</h2>
+            <p>No guesswork at checkout. Choose a focused 20-minute vacuum cupping add-on alongside your favourite full-body massage, or inquire about our 75-minute combination built for head-to-toe muscle recovery:</p>
+          </div>
+
+          <div className="pricing-table-wrap" style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+            <table className="pricing-table">
+              <thead>
+                <tr>
+                  <th>Service Option</th>
+                  <th>Duration</th>
+                  <th>What Is Included</th>
+                  <th>Exact Price (INR)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pricingRows.map((row, i) => (
+                  <tr key={i}>
+                    <td style={{ fontWeight: '700', color: i === 0 ? 'var(--clr-btn-bg)' : 'var(--clr-white)' }}>{row.option}</td>
+                    <td>{row.duration}</td>
+                    <td style={{ color: 'rgba(255, 255, 255, 0.85)' }}>{row.included}</td>
+                    <td style={{ fontWeight: '700', color: 'var(--clr-white)' }}>{row.price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p style={{ textAlign: 'center', color: 'rgba(255, 255, 255, 0.78)', fontSize: '0.92rem', maxWidth: '780px', margin: '0 auto 1.5rem', lineHeight: '1.6' }}>
+            <strong>Important ₹1,000 First-Time Welcome Voucher Rule:</strong> Our flat ₹1,000 first-visit welcome voucher applies strictly to qualifying 60-minute and 90-minute full-body therapies (such as Swedish Massage at ₹1,600 first visit vs. ₹2,600 standard, Aroma Therapy at ₹1,800 vs. ₹2,800, Thai or Balinese Massage at ₹2,000 vs. ₹3,000, or Deep Tissue Massage at ₹2,100 vs. ₹3,100; Muscle Relaxing Massage is excluded). It cannot be applied to a standalone 20-minute cupping add-on. To unlock ₹1,000 off, simply pair your 20-minute cupping add-on with any qualifying 60- or 90-minute full-body massage on your first visit.
+          </p>
+
+          <div className="cta-button-group" style={{ justifyContent: 'center' }}>
+            <Button
+              href={links.whatsappUrl(whatsappBookingMsg)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
+              Book Dry Cupping on WhatsApp &rarr;
+            </Button>
+            <Link to="/pricing/" className="btn cta-outline">
+              View Full Menu &amp; Pricing
+            </Link>
+          </div>
+        </section>
+
+        {/* 4. Who Is Dry and Gliding Cupping Therapy Best For? */}
+        <section className="service-highlights-section" aria-labelledby="ideal-for-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="ideal-for-heading">Who Is Dry and Gliding Cupping Therapy Best For?</h2>
+            <p>Whether you live nearby or commute across North Bengaluru, guests book our <strong>cupping massage and myofascial decompression in Bengaluru</strong> for practical, everyday recovery:</p>
+          </div>
+
+          <div className="highlights-grid">
+            {idealFor.map((item, i) => (
+              <div key={i} className="highlight-card">
+                <h3 className="highlight-title">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  {item.title}
+                </h3>
+                <p className="highlight-desc">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 5. Dry Cupping Therapy vs. Deep Tissue Massage */}
+        <section aria-labelledby="comparison-heading" style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2 id="comparison-heading">Dry Cupping Therapy vs. Deep Tissue Massage</h2>
+            <p>Not sure which recovery style suits your body today? Compare suction-based lifting against manual pressure release:</p>
+          </div>
+
+          <div className="pricing-table-wrap" style={{ overflowX: 'auto', marginBottom: '1.5rem' }}>
+            <table className="pricing-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Dry Cupping Therapy (Suction)</th>
+                  <th>Deep Tissue Massage (Manual Pressure)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row, i) => (
+                  <tr key={i}>
+                    <td style={{ fontWeight: '600', color: 'var(--clr-white)' }}>{row.feature}</td>
+                    <td style={{ color: 'var(--clr-btn-bg)', fontWeight: '500' }}>{row.cupping}</td>
+                    <td style={{ color: 'rgba(255, 255, 255, 0.85)' }}>{row.deepTissue}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div style={{ background: 'rgba(158, 184, 117, 0.08)', border: '1px solid rgba(158, 184, 117, 0.25)', borderRadius: '14px', padding: '1.4rem 1.6rem', color: 'rgba(255, 255, 255, 0.9)', lineHeight: '1.65' }}>
+            <strong>Dry Cupping vs. Wet Hijama (Plain-Language Clarification):</strong> Traditional Hijama includes two separate practices: <strong>wet cupping</strong> (which makes small skin cuts to draw blood) and <strong>dry cupping</strong> (suction only, with zero cuts). Tropical Spa performs <strong>strictly non-invasive dry static and dynamic gliding cupping only</strong>. We never make incisions, never use surgical blades, and perform zero bloodletting—making this a clean, relaxing wellness ritual inside a luxury spa setting.
+          </div>
+        </section>
+
+        {/* 6. Why Choose Tropical Spa Yelahanka */}
+        <section style={{ marginBottom: '4.5rem' }}>
+          <div className="section-header-center">
+            <h2>Why Choose Tropical Spa Yelahanka</h2>
+            <p>Skip crowded clinics and hurried home visits—experience clean, private myofascial decompression.</p>
+          </div>
+
+          <div style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid rgba(255, 255, 255, 0.07)', borderRadius: '18px', padding: '2rem', marginBottom: '2.5rem', lineHeight: '1.7', color: 'rgba(255, 255, 255, 0.88)' }}>
+            <p style={{ margin: 0 }}>
+              Every guest receives a <strong>pre-session safety screening, background-verified certified male and female therapists, sweet almond or coconut oil gliding lubrication, acoustically isolated private suites, attached hot showers with luxury toiletries, ample highway parking right off Doddaballapura Main Road next to Nice Mart</strong>, and our <strong>100% money-back satisfaction guarantee</strong>. Guests reach us easily in minutes from Yelahanka New Town, Kogilu Cross, Sahakarnagar, Jakkur, Vidyaranyapura, Hebbal, and Manyata Tech Park.
+            </p>
+          </div>
+
+          <div className="section-header-center" style={{ marginBottom: '1.5rem' }}>
+            <h3 style={{ fontSize: '1.5rem', color: 'var(--clr-white)' }}>Complementary Add-Ons and Similar Therapies</h3>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1.5rem' }}>
+            {addOns.map((addon, i) => (
+              <Link
+                key={i}
+                to={addon.path}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.03)',
+                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  borderRadius: '16px',
+                  padding: '1.6rem',
+                  textDecoration: 'none',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
+                }}
+              >
+                <div>
+                  <h4 style={{ color: 'var(--clr-btn-bg)', fontSize: '1.1rem', marginBottom: '0.6rem' }}>{addon.title}</h4>
+                  <p style={{ color: 'rgba(255, 255, 255, 0.82)', fontSize: '0.92rem', lineHeight: '1.6', marginBottom: '1rem' }}>{addon.desc}</p>
+                </div>
+                <span style={{ color: 'var(--clr-white)', fontSize: '0.88rem', fontWeight: '600' }}>Explore Therapy &rarr;</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 7. Six Buyer-Objection FAQs */}
         <section className="faq-accordion-section" aria-labelledby="faq-heading" style={{ marginBottom: '2rem' }}>
           <h2 id="faq-heading" className="faq-title-center">Frequently Asked Questions</h2>
-          
+
           <div className="faq-list-wrap">
             {faqs.map((faq, i) => (
               <div key={i} className={openFaq === i ? "faq-item-card open" : "faq-item-card"}>
-                <button 
-                  type="button" 
-                  className="faq-question-btn" 
+                <button
+                  type="button"
+                  className="faq-question-btn"
                   onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
                 >
                   <span>{faq.q}</span>
